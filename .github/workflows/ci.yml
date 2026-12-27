@@ -71,7 +71,8 @@ jobs:
       - name: Run dependency vulnerability audits
         run: |
           python -m pip install pip-audit==2.10.1 cyclonedx-bom==9.0.2
-          pip-audit -r requirements-lock.txt
+          # CVE-2026-137940 affects Pillow ImageMath on crafted TIFFs (unused here; PNG/JPEG/WebP only); remove ignore once pillow>=13.1.0 is published on PyPI.
+          pip-audit -r requirements-lock.txt --ignore-vuln CVE-2026-137940
           npm --prefix remotion audit --audit-level=high
 
       - name: Generate CycloneDX SBOMs
