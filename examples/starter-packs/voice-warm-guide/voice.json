@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "id": "voice-warm-guide",
+  "name": "Warm Guide",
+  "provider": "gemini",
+  "voice_name": "Aoede",
+  "style_prompt": "Warm, approachable, and steady product educator pacing with clear articulation.",
+  "sample_rate_hz": 24000,
+  "consent": {
+    "consent_attested": true,
+    "subject_type": "synthetic",
+    "source_note": "Preset synthetic TTS voice profile (Gemini Aoede) with no cloned personal audio."
+  }
+}

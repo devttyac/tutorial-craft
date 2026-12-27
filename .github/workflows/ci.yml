@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }} / py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@39cd149fc1b458d45feaf125340f53ea7392c41f # v5.5.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.0.2
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Verify ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+
+      - name: Install pinned Python dependencies and package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip install --no-deps -e .
+
+      - name: Install Playwright Chromium (Linux)
+        if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Install Playwright Chromium (macOS)
+        if: runner.os == 'macOS'
+        run: python -m playwright install chromium
+
+      - name: Install and typecheck Remotion studio
+        run: |
+          npm --prefix remotion ci --ignore-scripts
+          npm --prefix remotion run typecheck
+
+      - name: Run clean-room hygiene check
+        run: python scripts/check_clean_room.py --check-git-history
+
+      - name: Run test suite
+        run: pytest -q
+
+      - name: Run dependency vulnerability audits
+        run: |
+          python -m pip install pip-audit==2.10.1 cyclonedx-bom==9.0.2
+          pip-audit -r requirements-lock.txt
+          npm --prefix remotion audit --audit-level=high
+
+      - name: Generate CycloneDX SBOMs
+        run: |
+          cyclonedx-py requirements requirements-lock.txt --of JSON -o sbom-python.cdx.json
+          npm --prefix remotion sbom --sbom-format=cyclonedx > sbom-remotion.cdx.json
+
+      - name: Smoke test CLI and MCP entrypoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          tutorial-craft --help
+          tutorial-craft-mcp --help

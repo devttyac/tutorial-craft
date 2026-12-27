@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "id": "voice-crisp-analyst",
+  "name": "Crisp Analyst",
+  "provider": "gemini",
+  "voice_name": "Charon",
+  "style_prompt": "Crisp, assured technical walkthrough tone with clear emphasis on action steps.",
+  "sample_rate_hz": 24000,
+  "consent": {
+    "consent_attested": true,
+    "subject_type": "synthetic",
+    "source_note": "Preset synthetic TTS voice profile (Gemini Charon) with no cloned personal audio."
+  }
+}

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Virtual environments & test caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Remotion / Node build outputs
+remotion/node_modules/
+remotion/out/
+remotion/.remotion/
+remotion/dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & local configs
+.env
+.env.*
+*.key
+*.pem
+*.local.json
+
+# Generated media & staging outputs
+.tutorial-craft/
+.staging/
+out/
+*.mp4
+*.wav
+*.vtt

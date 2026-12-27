@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "id": "avatar-liam",
+  "name": "Liam",
+  "provider": "bubble",
+  "asset_path": "portrait.png",
+  "asset_sha256": "fe162a9cba2d0faef75576e18598dc484ae40050c0aa59f2a8c35e17590b9d9e",
+  "media_type": "image",
+  "accent_color": "#0d9488",
+  "bubble_shape": "pill",
+  "consent": {
+    "consent_attested": true,
+    "subject_type": "synthetic",
+    "source_note": "AI-generated synthetic non-existent studio presenter portrait with all ancillary PNG metadata stripped."
+  }
+}

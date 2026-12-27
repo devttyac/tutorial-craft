@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tutorial-craft"
+version = "0.1.0"
+description = "Clean-room UI walkthrough video framework with Google-Live-style swappable human presenters, Remotion studio, CLI, and local stdio MCP server."
+readme = "README.md"
+license = "MIT"
+authors = [{name = "devttyac"}]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+    "pydantic>=2.0",
+    "playwright>=1.45",
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tutorial-craft = "tutorial_craft.cli:main"
+tutorial-craft-mcp = "tutorial_craft.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

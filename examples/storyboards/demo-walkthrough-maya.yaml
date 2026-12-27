@@ -1,0 +1,72 @@
+title: "PulseBoard Walkthrough with Maya"
+slug: "demo-walkthrough-maya"
+presenter:
+  avatar_id: "avatar-maya"
+  voice_id: "voice-warm-guide"
+aspect_ratio: "16:9"
+fps: 30
+theme:
+  accent_color: "#2563eb"
+  background_color: "#0f172a"
+  surface_color: "#1e293b"
+  text_color: "#f8fafc"
+  bubble_style: "circle"
+intro:
+  enabled: true
+  subtitle: "Guided product tour"
+  duration_sec: 1.5
+outro:
+  enabled: true
+  headline: "Build clearer UI walkthroughs"
+  cta: "tutorial-craft"
+  duration_sec: 1.5
+scenes:
+  - id: "overview"
+    title: "Workspace Overview"
+    narration: "Welcome to PulseBoard. From the overview header, you can monitor active routing rules, triage rates, and median latency at a glance."
+    url: "http://127.0.0.1:4173/index.html"
+    actions:
+      - type: "wait"
+        selector: "[data-testid='kpi-grid']"
+        ms: 400
+    focus_selector: "[data-testid='kpi-grid']"
+    zoom_scale: 1.25
+    callout: "Live workspace KPIs"
+    dock: "bottom-right"
+  - id: "create-rule"
+    title: "Create a Routing Rule"
+    narration: "Next, enter a descriptive rule name in the builder panel and click Add Routing Rule to activate it immediately."
+    url: "http://127.0.0.1:4173/index.html"
+    actions:
+      - type: "wait"
+        selector: "[data-testid='rule-name-input']"
+        ms: 250
+      - type: "fill"
+        selector: "[data-testid='rule-name-input']"
+        value: "Auto-triage P1 alerts"
+        ms: 200
+      - type: "click"
+        selector: "[data-testid='create-rule-btn']"
+        ms: 450
+    focus_selector: "[data-testid='status-banner']"
+    zoom_scale: 1.25
+    callout: "Instant rule activation"
+    dock: "top-left"
+  - id: "settings-handoff"
+    title: "Preferences Handoff"
+    narration: "Now let's hand over to Liam in the Settings tab, where workspace digest and escalation safeguards are saved in one click."
+    url: "http://127.0.0.1:4173/index.html"
+    actions:
+      - type: "click"
+        selector: "[data-testid='settings-tab']"
+        ms: 300
+      - type: "click"
+        selector: "[data-testid='save-settings-btn']"
+        ms: 400
+    focus_selector: "[data-testid='save-settings-btn']"
+    zoom_scale: 1.3
+    callout: "Preferences saved"
+    dock: "bottom-left"
+    presenter:
+      avatar_id: "avatar-liam"
+      voice_id: "voice-crisp-analyst"
